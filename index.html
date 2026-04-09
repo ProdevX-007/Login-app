@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;margin: 0;
+        }
+        body{
+            user-select: none;
+            overflow: hidden;
+            
+        }
+        img{
+            position: absolute;
+            width: 100vw;height: 100vh;
+            object-fit: cover;
+        }
+        .container{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            left: 500px;top: 60px;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 500px;
+            height:600px ;
+            gap: 20px;
+            backdrop-filter: blur(500px);
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .this_input{
+            background:rgba(211, 239, 249, 0.158);
+            font-size: 20px;
+            width: 300px;
+            height: 40px;
+            border-radius: 10px;
+            text-transform: capitalize;
+            transition: transform 0.3s ease;
+            border: none;
+            color: white;
+            padding-left: 20px;
+            color: rgba(211, 239, 249, 0.627);
+        }
+        .that_input{
+            background:rgba(211, 239, 249, 0.158);
+            font-size: 20px;
+            width: 300px;
+            height: 40px;
+            border-radius: 10px;
+            text-transform: capitalize;
+            transition: transform 0.3s ease;
+            border: none;
+            padding-left: 20px;
+            color: rgba(211, 239, 249, 0.627);
+            
+        }
+        .this_input:focus{
+            outline: none;
+            border: none;
+            background-color: none;
+        }
+        .that_input:focus{
+            outline: none;
+            border: none;
+        }
+        
+        .this_button{
+            background-color: rgba(21, 41, 221, 0.515);
+            border: none;
+            width: 200px;
+            height: 40px;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+            color: rgba(211, 239, 249, 0.823);
+            font-size: 18px;
+            position: relative;
+            top: 30px;            
+        }
+        .this_button:hover{
+            cursor: pointer;
+            transform: scale(1.07);
+        }
+        .this_input:hover{
+            transform: scale(1.07);
+        }
+        .that_input:hover{
+            transform: scale(1.07);
+        }
+        .this_p{
+            position: absolute;
+            top: 480px;
+            color:rgba(211, 239, 249, 0.87);
+        }
+        .back{
+            font-size: 34px;
+            font-weight: bold;
+            position: absolute;
+            top: 50px;
+            color: rgba(211, 239, 249, 0.601);
+            user-select: none;
+        }
+        .that_input::placeholder{
+            color: rgba(211, 239, 249, 0.24);
+            font-size: 18px;
+            text-transform: lowercase;
+
+        }
+        .this_input::placeholder{
+            color: rgba(211, 239, 249, 0.24);
+            font-size: 18px;
+            text-transform: lowercase;
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <img src="web_background.jpg" alt="background">
+    <div class="container">
+        <p class="back">Wellcame Back</p>
+        <input type="text" id="first_input" class="this_input" placeholder="enter your name" required>
+        <input type="password" id="second_input" class="that_input" placeholder="enter your password" required>
+        <button onclick="start()" class="this_button">Start</button>
+        <p id="this_p" class="this_p"></p>
+    </div>
+    <script >
+
+        function start(){
+            let first_input = document.getElementById("first_input").value;
+            let second_input = document.getElementById("second_input").value;
+            let hold_p = document.getElementById("this_p");
+
+
+            if(first_input !== "" && second_input !== ""){
+
+                if(first_input == "aqball" && second_input == "007"){
+                    hold_p.innerHTML = "you have logined";
+
+                }else{
+                    hold_p.innerHTML = "You didn't logined"
+                }
+            }else{
+                hold_p.innerHTML = "please fill both inputs"
+            }
+        }
+
+    </script>
+</body>
+</html>
